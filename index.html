@@ -8,7 +8,7 @@ main{flex:1;display:flex;gap:10px;min-height:0;padding:0 10px}
 #slot{flex:1;min-width:0;container-type:size;display:grid;place-items:center}
 #frame{position:relative;width:min(100cqw,177.77cqh);aspect-ratio:16/9;background:#fff;border-radius:10px;overflow:hidden;touch-action:none}
 #frame img,#frame canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-#frame canvas{pointer-events:none}#frame.draw canvas{pointer-events:auto;cursor:crosshair}#frame.white img{visibility:hidden}#frame.black{background:#14231f}#frame.black img{visibility:hidden}
+#frame canvas{pointer-events:none}#frame.draw canvas{pointer-events:auto;cursor:crosshair}#frame.white img{visibility:hidden}
 #dot{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#f33;box-shadow:0 0 14px 6px #f337;pointer-events:none}
 #lab{width:min(390px,40vw);overflow:auto;background:#f8faf9;color:#162f3f;border-radius:12px;padding:12px}#lab h2{font-size:18px;margin:0 0 6px;color:#086b6c}
 #lab label{display:block;margin:5px 0}#lab input{width:100%;direction:ltr}#out{direction:ltr;text-align:left;background:#eee8fa;border-radius:8px;padding:8px;font:16px/1.7 "Cambria Math",serif}
@@ -36,17 +36,163 @@ dialog{width:min(900px,94vw);max-height:94dvh;background:#102831;color:#f7fcff;b
 #vdlg[open]{display:flex;flex-direction:column}#vv{flex:1;min-height:0;width:100%;max-height:none;object-fit:contain}
 #adlg{width:98vw;max-width:98vw;height:96dvh;max-height:96dvh;padding:10px;overflow:auto}#adlg[open]{display:flex;flex-direction:column}
 .ab{flex:1;min-height:0;display:flex;gap:8px}.stage{flex:1;min-width:0;min-height:0;position:relative;background:#0d1520;border-radius:8px}#acv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-.mini{width:270px;overflow:auto;background:#f8faf9;color:#162f3f;border-radius:8px;padding:6px}.mini svg{width:100%;height:auto;direction:ltr}.mini svg text{font:11px V,Tahoma,sans-serif;fill:#162f3f}
+.mini{width:350px;overflow:auto;background:#f8faf9;color:#162f3f;border-radius:8px;padding:6px}.mini svg{width:100%;height:auto;direction:ltr}.mini svg text{font:11px V,Tahoma,sans-serif;fill:#162f3f}
 #aout{direction:ltr;text-align:left;background:#eee8fa;border-radius:8px;padding:6px;font:14px/1.6 "Cambria Math",serif;margin-top:6px}
 .asl{flex:1;min-width:220px}#arange{width:100%;direction:ltr;display:block}#anote{text-align:center}
 @media(max-width:800px){.ab{flex-direction:column;flex:none}.stage{height:48dvh;flex:none}.mini{width:100%;overflow:visible}}
+
+/* Beam simulator: compact controls, same visual language as the lesson */
+#beamStudio{position:fixed;inset:0;z-index:30;background:radial-gradient(ellipse at 86% 9%,#315d69,#173b4b 36%,#122b37);color:#f7fcff;display:flex;flex-direction:column;overflow:hidden;padding:0 10px 10px}
+#beamStudio[hidden]{display:none!important}
+.bs-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 2px;min-height:50px;border-bottom:1px solid #547080}.bs-topbar strong{font-size:17px}
+.bs-workspace{display:grid;grid-template-columns:minmax(275px,330px) minmax(0,1fr);gap:10px;flex:1;min-height:0;padding-top:10px}
+.bs-controls{overflow:auto;min-height:0;display:flex;flex-direction:column;gap:8px;padding-inline-end:3px}
+.bs-card{background:#f8faf9;color:#162f3f;border:1px solid #b9cbd0;border-radius:11px;padding:10px;min-width:0}
+.bs-card h3{margin:0 0 7px;color:#086b6c;font-size:14px}.bs-cardhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}.bs-cardhead h3{margin:0}
+.bs-card label{display:block;font-size:12px;margin:5px 0}.bs-card input:not([type=range]),.bs-card select{width:100%;margin-top:3px;background:#fff;color:#162f3f;border:1px solid #b7c8ce;border-radius:7px;padding:6px 8px;direction:ltr;min-width:0}.bs-card select{direction:rtl}
+.bs-grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bs-muted{font-size:10px;color:#617781;line-height:1.5}.bs-card button{font-size:12px}
+.bs-loadlist{display:flex;flex-direction:column;gap:6px;margin-top:7px}.bs-loaditem{border:1px solid #c6d5d9;border-radius:8px;padding:7px;background:#fff}.bs-loadhead{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:bold}.bs-loadactions{display:flex;gap:4px}.bs-loadhead button{padding:3px 7px;font-size:10px}.bs-loadhead .bs-direction{background:#e8f1f3;color:#245267;border:1px solid #c4d5da}.bs-loadhead .bs-delete{background:#8e3440;color:#fff}.bs-loaditem .bs-grid2{gap:5px}.bs-loaditem label{font-size:10px}.bs-loaditem input{font-size:12px;padding:4px!important}
+.bs-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}.bs-primary{background:#0b7777!important;border-color:#0b7777!important;color:#fff!important}
+.bs-maincol{display:flex;flex-direction:column;gap:8px;overflow:auto;min-width:0;min-height:0}.bs-viewcard{display:flex;flex-direction:column;min-height:300px;flex:1}.bs-canvaswrap{position:relative;flex:1;min-height:240px;background:#fff;border:1px solid #d5e0e2;border-radius:8px;overflow:hidden}#bsCanvas{position:absolute;inset:0;width:100%;height:100%}
+.bs-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:7px 16px;font-size:10px;color:#405b67;padding-top:6px}.bs-legend i{display:inline-block;width:17px;height:4px;vertical-align:middle;margin-inline-end:4px}.bs-line-original{background:#8c9ca3;border-top:1px dashed #fff}.bs-line-def{background:#0a8c9b}.bs-dot-load{width:8px!important;height:8px!important;border-radius:50%;background:#df4c55}.bs-dot-support{width:8px!important;height:8px!important;border-radius:50%;background:#263e55}
+.bs-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.bs-result{background:#f8faf9;color:#162f3f;border-radius:9px;padding:8px;min-width:0;display:flex;flex-direction:column;gap:2px}.bs-result small{font-size:10px;color:#647983}.bs-result strong{font-size:15px;direction:ltr;text-align:right;white-space:nowrap}.bs-result span{font-size:10px;color:#627780}.bs-reactions{display:flex;flex-wrap:wrap;gap:6px}.bs-reaction{background:#e8f0f1;border-radius:7px;padding:6px 8px;font-size:11px;direction:ltr}
+#beamStudio input[type=range]{width:100%;direction:ltr}#beamStudio button:disabled{opacity:.5;cursor:not-allowed}
+.bs-3d-overlay{position:fixed;inset:0;z-index:50;background:#eaf0f1;color:#173344;display:flex;flex-direction:column;padding:10px;gap:8px}.bs-3d-overlay[hidden]{display:none!important}.bs-3d-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:3px 2px}.bs-3d-top strong{font-size:16px}.bs-3d-stage{position:relative;flex:1;min-height:180px;background:#f8faf9;border:1px solid #cbd9dc;border-radius:10px;overflow:hidden}#bs3DCanvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#bs3DCanvas:active{cursor:grabbing}.bs-3d-hint{position:absolute;bottom:8px;left:10px;background:rgba(255,255,255,.86);padding:4px 8px;border-radius:6px;font-size:10px;color:#536d78;pointer-events:none}.bs-3d-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.bs-3d-legend,.bs-3d-stats,.bs-3d-actions{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}.bs-3d-legend{font-size:11px}.bs-3d-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-inline-end:4px}.bs-stress-blue{background:#2a77be}.bs-stress-neutral{background:#e8edef;border:1px solid #b7c5c9}.bs-stress-red{background:#d7434d}.bs-3d-stats{font-size:11px}.bs-3d-stats small{color:#607782}.bs-3d-actions{margin-inline-start:auto}
+@media(max-width:900px){.bs-workspace{grid-template-columns:minmax(250px,300px) minmax(0,1fr)}.bs-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#beamStudio{overflow:auto}.bs-workspace{display:flex;flex:0 0 auto;flex-direction:column;overflow:visible;min-height:auto}.bs-controls{flex:none;overflow:visible}.bs-maincol{flex:none;overflow:visible}.bs-viewcard{flex:none;min-height:340px}.bs-canvaswrap{min-height:260px}.bs-results{grid-template-columns:repeat(2,minmax(0,1fr))}.bs-3d-bottom{align-items:flex-start;flex-direction:column}.bs-3d-actions{margin-inline-start:0}}
+
+/* اصلاح کنتراست گزینه‌های انتخاب‌شده در منوهای شبیه‌ساز */
+#beamStudio select{background:#1a4357!important;color:#fff!important;border:1px solid #0b7777!important;color-scheme:dark}
+#beamStudio select option{background:#f8faf9;color:#183746}
+#beamStudio select option:checked{background:#0b7777!important;color:#fff!important}
+#beamStudio select:focus{outline:2px solid #39aeb7;outline-offset:1px}
+#bs3DCanvas{touch-action:none;cursor:grab}#bs3DCanvas:active{cursor:grabbing}
+#bsDiagramDlg{width:min(980px,96vw);max-height:92vh;overflow:auto}
+.bs-chart-wrap{height:280px;min-height:220px;margin:8px 0 20px;background:#fff;border:1px solid #d5e0e2;border-radius:10px;padding:4px}
+.bs-chart-wrap canvas{display:block;width:100%;height:100%}
+.sw{width:22px;height:22px;min-width:22px;padding:0;border-radius:50%;border:2px solid #fff9}.sz{display:inline-flex;align-items:center;gap:6px;font-size:13px}.sz input{width:90px}#szdot{display:inline-block;width:6px;height:6px;border-radius:50%;box-shadow:0 0 0 1px #fff8}.sz #szdot{margin-inline-end:4px}
+.vc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+#bdlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;padding:8px;border-radius:0}#bdlg[open]{display:flex;flex-direction:column}
+#bstage{flex:1;min-height:0;position:relative;border-radius:8px;overflow:hidden;margin-top:6px}#bstage.white{background:#fff}#bstage.black{background:#111615}
+#bcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#bdot{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#f33;box-shadow:0 0 14px 6px #f337;pointer-events:none}
 </style></head><body>
-<header><b>مقاومت مصالح | فصل چهارم: خمش خالص</b><button id="bt">فهرست</button><button id="bw" aria-pressed="false">کارگاه تعاملی</button>
-<select id="tool"><option value="">نشانگر عادی</option><option value="pen">قلم</option><option value="hl">هایلایت</option><option value="er">پاک‌کن</option><option value="las">لیزر</option></select><input type="color" id="col" value="#d92e42" aria-label="رنگ قلم">
-<button id="undo">واگرد</button><button id="clr">پاک کردن</button><select id="board"><option value="">اسلاید</option><option value="white">تخته سفید</option><option value="black">تخته سیاه</option></select><button id="full">تمام‌صفحه</button></header>
+<header><b>مقاومت مصالح | فصل چهارم: خمش خالص</b><button id="bt">فهرست</button><button id="bw" aria-pressed="false">کارگاه تعاملی</button><button type="button" id="bsOpen">شبیه‌ساز خمش تیر</button><button type="button" id="formulaOpen">چکیده فرمول‌ها</button>
+<button type="button" data-tool="pen" aria-pressed="false">✏️ قلم</button><button type="button" data-tool="las" aria-pressed="false">🔴 لیزر</button><input type="color" id="col" value="#d92e42" aria-label="رنگ قلم"><button class="sw" data-sw="#d92e42" style="background:#d92e42" aria-label="رنگ قرمز"></button><button class="sw" data-sw="#1463d6" style="background:#1463d6" aria-label="رنگ آبی"></button><button class="sw" data-sw="#118a3c" style="background:#118a3c" aria-label="رنگ سبز"></button><button class="sw" data-sw="#f28c18" style="background:#f28c18" aria-label="رنگ نارنجی"></button><button class="sw" data-sw="#111111" style="background:#111111" aria-label="رنگ مشکی"></button><button class="sw" data-sw="#ffffff" style="background:#ffffff" aria-label="رنگ سفید"></button><label class="sz">اندازه <input type="range" id="size" min="1" max="6" step="0.5" value="2"><i id="szdot"></i></label>
+<button id="clr">پاک کردن</button><button type="button" id="bb">🧑‍🏫 تخته</button><button id="full">تمام‌صفحه</button></header>
 <main><div id="slot"><div id="frame"><img id="img" alt=""><canvas id="cv" width="1440" height="810"></canvas><i id="dot" hidden></i></div></div><aside id="lab" hidden></aside></main>
 <nav id="toc" hidden></nav>
 <footer><button id="prev">→ قبل</button><span id="num" style="margin-inline:auto"></span><button id="next">بعد ←</button></footer>
+<!-- Dedicated Beam Bending Simulator -->
+<section id="beamStudio" hidden aria-label="شبیه‌ساز خمش تیر">
+  <div class="bs-topbar">
+    <strong>شبیه‌ساز خمش تیر</strong>
+    <button type="button" id="bsBack">← بازگشت</button>
+  </div>
+  <div class="bs-workspace">
+    <aside class="bs-controls">
+      <section class="bs-card">
+        <h3>مشخصات تیر</h3>
+        <div class="bs-grid2">
+          <label>طول (m)<input id="bsLength" type="number" min="0.2" max="30" step="0.1" value="4"></label>
+          <label>مدول E (GPa)<input id="bsE" type="number" min="1" max="500" step="1" value="200"></label>
+        </div>
+        <label>تکیه‌گاه
+          <select id="bsSupport">
+            <option value="cantilever">تیر یک‌سر گیردار</option>
+            <option value="simple" selected>دو سر ساده</option>
+            <option value="fixed">دو سر گیردار</option>
+            <option value="propped">گیردار و غلتک</option>
+            <option value="overhang">دو تکیه‌گاه با پیش‌آمدگی</option>
+          </select>
+        </label>
+        <label>مقطع
+          <select id="bsSection">
+            <option value="rect" selected>مستطیلی</option>
+            <option value="circle">دایره‌ای</option>
+            <option value="ibeam">I شکل</option>
+          </select>
+        </label>
+        <div id="bsRectDims" class="bs-grid2">
+          <label>عرض b (mm)<input id="bsB" type="number" min="5" max="2000" step="1" value="100"></label>
+          <label>ارتفاع h (mm)<input id="bsH" type="number" min="5" max="2000" step="1" value="200"></label>
+        </div>
+        <div id="bsCircleDims" class="bs-grid2" hidden>
+          <label>قطر d (mm)<input id="bsD" type="number" min="5" max="2000" value="150"></label><span></span>
+        </div>
+        <div id="bsIDims" class="bs-grid2" hidden>
+          <label>عرض بال (mm)<input id="bsBF" type="number" min="10" max="2000" value="150"></label>
+          <label>ضخامت بال (mm)<input id="bsTF" type="number" min="2" max="200" value="12"></label>
+          <label>ضخامت جان (mm)<input id="bsTW" type="number" min="2" max="200" value="8"></label>
+          <label>ارتفاع کل (mm)<input id="bsHI" type="number" min="20" max="2000" value="300"></label>
+        </div>
+        <span id="bsSectionInfo" hidden></span>
+      </section>
+
+      <section class="bs-card">
+        <h3>بارگذاری</h3>
+        <label>نوع بار
+          <select id="bsNewLoad">
+            <option value="point">نیروی متمرکز (kN)</option>
+            <option value="udl">بار گسترده یکنواخت (kN/m)</option>
+            <option value="linear">بار گسترده خطی (kN/m)</option>
+            <option value="moment">گشتاور متمرکز (kN·m)</option>
+          </select>
+        </label>
+        <button type="button" id="bsAddLoad">＋ افزودن بار</button>
+        <div id="bsLoadList" class="bs-loadlist"></div>
+      </section>
+      <section class="bs-card">
+        <h3>نمایش</h3>
+        <label>بزرگ‌نمایی تغییرشکل <b id="bsScaleLabel">35%</b><input id="bsScale" type="range" min="1" max="100" value="35"></label>
+        <div class="bs-actions">
+          <button type="button" id="bsAnimate" class="bs-primary">▶ نمایش سه‌بعدی تنش</button>
+          <button type="button" id="bsReset">بازنشانی</button>
+        </div>
+      </section>
+    </aside>
+
+    <div class="bs-maincol">
+      <section class="bs-card bs-viewcard">
+        <div class="bs-cardhead"><h3>مدل تیر</h3><button type="button" id="bsPlay2D" class="bs-primary">▶ نمایش پویا</button><span class="bs-muted" id="bsStatus">نتایج به‌روز هستند</span></div>
+        <div class="bs-canvaswrap"><canvas id="bsCanvas" aria-label="مدل تیر و بارگذاری"></canvas></div>
+        <div class="bs-legend"><span><i class="bs-line-original"></i> محور اولیه</span><span><i class="bs-line-def"></i> تغییرشکل</span><span><i class="bs-dot-load"></i> بار</span><span><i class="bs-dot-support"></i> تکیه‌گاه</span></div>
+      </section>
+      <section class="bs-results">
+        <div class="bs-result"><small>بیشینه خیز</small><strong id="bsMaxDef">—</strong><span id="bsDefAt">—</span></div>
+        <div class="bs-result"><small>بیشینه لنگر</small><strong id="bsMaxM">—</strong></div>
+        <div class="bs-result"><small>بیشینه تنش</small><strong id="bsMaxStress">—</strong></div>
+        <div class="bs-result"><small>ممان دوم سطح</small><strong id="bsI">—</strong></div>
+      </section>
+      <section class="bs-card">
+        <div class="bs-cardhead"><h3>واکنش تکیه‌گاهی</h3></div>
+        <div id="bsReactions" class="bs-reactions"></div>
+      </section>
+    </div>
+  </div>
+  <div id="bs3DOverlay" class="bs-3d-overlay" hidden>
+    <div class="bs-3d-top"><strong>نمای سه‌بعدی خمش و تنش</strong><button type="button" id="bs3DClose">✕ بستن</button></div>
+    <div class="bs-3d-stage"><canvas id="bs3DCanvas" aria-label="مدل سه‌بعدی تغییرشکل و توزیع تنش؛ با ماوس بچرخانید"></canvas><div class="bs-3d-hint">برای چرخاندن، مدل را با ماوس بکشید · اسکرول برای بزرگ‌نمایی</div></div>
+    <div class="bs-3d-bottom">
+      <div class="bs-3d-legend"><span><i class="bs-stress-blue"></i> فشار</span><span><i class="bs-stress-neutral"></i> محور خنثی</span><span><i class="bs-stress-red"></i> کشش</span></div>
+      <div class="bs-3d-stats"><b id="bs3DTopState">بالای مقطع: —</b><b id="bs3DBottomState">پایین مقطع: —</b><b>تنش بیشینه: <span id="bs3DStress">—</span></b><b>خیز: <span id="bs3DDef">—</span></b><small id="bs3DAmp">—</small></div>
+      <div class="bs-3d-actions"><button type="button" id="bs3DPlay">▶ پخش دوباره</button><button type="button" id="bs3DResetView">بازنشانی زاویه</button></div>
+    </div>
+  </div>
+</section>
+
+<dialog id="formulaDlg" class="formula-dialog"><div class="vh"><b>چکیده فرمول‌های مهم خمش</b><button type="button" id="formulaClose">✕ بستن</button></div><div class="formula-body">
+<div class="formula-item"><b>۱) رابطه اصلی خمش (فرمول اویلر–برنولی)</b><div class="formula"><math display="block"><mrow><mfrac><msub><mi>σ</mi><mi>x</mi></msub><mi>y</mi></mfrac><mo>=</mo><mfrac><mi>M</mi><mi>I</mi></mfrac><mo>=</mo><mfrac><mi>E</mi><mi>ρ</mi></mfrac></mrow></math></div><small>تنش نرمال طولی در خمش؛ علامت تنش به جهت لنگر و قرارداد علامت بستگی دارد.</small></div>
+<div class="formula-item"><b>۲) تنش خمشی در یک نقطه</b><div class="formula"><math display="block"><mrow><msub><mi>σ</mi><mi>x</mi></msub><mo>=</mo><mfrac><mrow><mi>M</mi><mi>y</mi></mrow><mi>I</mi></mfrac></mrow></math></div><small>در محور خنثی: <bdi dir="ltr"><math><mrow><mi>y</mi><mo>=</mo><mn>0</mn><mo>⇒</mo><mi>σ</mi><mo>=</mo><mn>0</mn></mrow></math></bdi>. بیشینه تنش در دورترین تار رخ می‌دهد.</small></div>
+<div class="formula-item"><b>۳) مدول مقطع و تنش بیشینه</b><div class="formula"><math display="block"><mrow><mi>S</mi><mo>=</mo><mfrac><mi>I</mi><mi>c</mi></mfrac><mo>,</mo><mspace width="2em"></mspace><mrow><mo>|</mo><msub><mi>σ</mi><mi mathvariant="normal">max</mi></msub><mo>|</mo></mrow><mo>=</mo><mfrac><mrow><mo>|</mo><mi>M</mi><mo>|</mo></mrow><mi>S</mi></mfrac><mo>=</mo><mfrac><mrow><mrow><mo>|</mo><mi>M</mi><mo>|</mo></mrow><mi>c</mi></mrow><mi>I</mi></mfrac></mrow></math></div><small><bdi dir="ltr"><math><mi>c</mi></math></bdi>: فاصله محور خنثی تا دورترین تار.</small></div>
+<div class="formula-item"><b>۴) ممان دوم سطح مقاطع متداول</b><div class="formula"><div class="frow"><span>مستطیل:<math display="block"><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mi>b</mi><msup><mi>h</mi><mn>3</mn></msup></mrow><mn>12</mn></mfrac></mrow></math></span><span>دایره توپر:<math display="block"><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mi>π</mi><msup><mi>d</mi><mn>4</mn></msup></mrow><mn>64</mn></mfrac></mrow></math></span></div></div><small>برای مقطع مرکب: <bdi dir="ltr"><math><mrow><mi>I</mi><mo>=</mo><mo>∑</mo><mo>(</mo><msub><mi>I</mi><mrow><mi>i</mi><mo>,</mo><mi>c</mi></mrow></msub><mo>+</mo><msub><mi>A</mi><mi>i</mi></msub><msubsup><mi>d</mi><mi>i</mi><mn>2</mn></msubsup><mo>)</mo></mrow></math></bdi> (قضیه محورهای موازی).</small></div>
+<div class="formula-item"><b>۵) رابطه انحنا و سختی خمشی</b><div class="formula"><math display="block"><mrow><mfrac><mn>1</mn><mi>ρ</mi></mfrac><mo>=</mo><mfrac><mi>M</mi><mrow><mi>E</mi><mi>I</mi></mrow></mfrac></mrow></math></div><small><bdi dir="ltr"><math><mrow><mi>E</mi><mi>I</mi></mrow></math></bdi>: سختی خمشی تیر.</small></div>
+<div class="formula-item"><b>۶) تنش برشی ناشی از نیروی برشی</b><div class="formula"><math display="block"><mrow><mi>τ</mi><mo>=</mo><mfrac><mrow><mi>V</mi><mi>Q</mi></mrow><mrow><mi>I</mi><mi>t</mi></mrow></mfrac></mrow></math></div><small>در صورت بررسی هم‌زمان نیروی برشی و خمش.</small></div>
+</div></dialog>
+<style>.formula-dialog{width:min(760px,94vw);max-height:88vh;border:0;border-radius:14px;padding:14px;background:#f8fbfc;color:#173344;box-shadow:0 18px 60px #0006}.formula-dialog::backdrop{background:#061a26b8}.formula-body{display:grid;gap:9px;overflow:auto;max-height:72vh;padding:8px}.formula-item{border:1px solid #d5e0e4;border-radius:9px;padding:10px;background:white}.formula-item b{font-size:13px}.formula{font-size:18px;text-align:center;padding:9px;direction:ltr;color:#164c68}.formula-item small{font-size:11px;color:#607681;line-height:1.8}</style>
+<style>.formula math{font-size:1.25em}.frow{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;direction:rtl}.frow math{direction:ltr}.formula math{direction:ltr}
+.bs-stress-blue{background:#1030be!important}.bs-stress-neutral{background:#3cbe4b!important}.bs-stress-red{background:#de1c20!important}</style>
+<dialog id="bdlg"><div class="vc"><button type="button" data-board="white">تخته سفید</button><button type="button" data-board="black">تخته سیاه</button><button type="button" data-btool="pen">✏️ قلم</button><button type="button" data-btool="mk">🖊️ ماژیک</button><button type="button" data-btool="hl">🖍️ هایلایت</button><button type="button" data-btool="er">🧽 پاک‌کن</button><button type="button" data-btool="las">🔴 لیزر</button><input type="color" id="bcol" aria-label="رنگ نوشتن"><button class="sw" data-bsw="#d92e42" style="background:#d92e42" aria-label="رنگ قرمز"></button><button class="sw" data-bsw="#1463d6" style="background:#1463d6" aria-label="رنگ آبی"></button><button class="sw" data-bsw="#118a3c" style="background:#118a3c" aria-label="رنگ سبز"></button><button class="sw" data-bsw="#f28c18" style="background:#f28c18" aria-label="رنگ نارنجی"></button><button class="sw" data-bsw="#111111" style="background:#111111" aria-label="رنگ مشکی"></button><button class="sw" data-bsw="#ffffff" style="background:#ffffff" aria-label="رنگ سفید"></button><label class="sz">اندازه <input type="range" id="bsize" min="1" max="6" step="0.5" value="2"></label><button id="bundo">واگرد</button><button id="bclr">پاک کردن تخته</button><button id="bx">✕ بستن تخته</button></div><div id="bstage"><canvas id="bcv"></canvas><i id="bdot" hidden></i></div></dialog>
 <dialog id="adlg"><div class="vh"><b id="atitle"></b><button id="ax">✕ بستن</button></div>
 <div class="ab"><div class="stage"><canvas id="acv"></canvas></div><div class="mini"><div id="achart"></div><div id="aout"></div></div></div>
 <div class="vc"><button id="aplay">▶ نمایش پویا</button><label class="asl"><span id="aname"></span>: <b id="aval"></b><input type="range" id="arange"></label><label id="areswrap"><input type="checkbox" id="ares"> پس از باربرداری</label><button id="aview">نمای روبه‌رو</button></div>
@@ -64,33 +210,62 @@ flex:{t:'تنش خمشی (مثال ۴-۲)',p:[['M','M (kN·m)',-10,10,.1,3],['I'
  c:v=>{const s=c=>v.M*c/v.I*1000,A=s(v.a),B=-s(v.b);return{o:[`σ top = ${f(A)} MPa`,`σ bottom = ${f(B)} MPa`,`ρ = ${f(v.E*v.I/v.M/1000)} m`],g:{x:'تنش σ (MPa)',y:'فاصله از محور خنثی y (mm)',s:[{n:'توزیع تنش',p:[[v.a,A],[-v.b,B]]}]}}}},
 comp:{t:'تیر مرکب برنج–فولاد (مثال ۴-۳)',p:[['M','M (kip·in)',-100,100,1,40],['s','عرض فولاد (in)',.25,2,.05,.75],['b','عرض هر لایه برنج (in)',.1,1,.05,.4],['h','ارتفاع (in)',1,6,.1,3],['Es','E فولاد (×10⁶ psi)',15,32,1,29],['Eb','E برنج (×10⁶ psi)',10,18,1,15]],
  c:v=>{const n=v.Es/v.Eb,w=2*v.b+n*v.s,I=w*v.h**3/12,s=v.M*v.h/2/I;return{o:[`n = ${f(n,3)}`,`I = ${f(I,3)} in⁴`,`σ brass = ${f(s,2)} ksi`,`σ steel = ${f(n*s,2)} ksi`],g:{x:'تنش σ (ksi)',y:'فاصله از محور خنثی y (in)',s:[{n:'برنج',p:[[v.h/2,-s],[-v.h/2,s]]},{n:'فولاد',p:[[v.h/2,-n*s],[-v.h/2,n*s]]}]}}}},
-conc:{t:'دال بتن مسلح (مثال ۴-۴)',p:[['M','M (kip·in)',0,100,1,40],['b','عرض b (in)',6,24,1,12],['d','عمق میلگرد d (in)',2,10,.25,4],['D','قطر میلگرد (in)',.25,1.25,.125,.625],['k','تعداد میلگرد',1,6,1,2],['n','n = Es/Ec',5,12,.01,8.06]],
- c:v=>{const q=v.n*v.k*Math.PI*v.D**2/4,x=(-q+Math.sqrt(q*q+2*v.b*q*v.d))/v.b,I=v.b*x**3/3+q*(v.d-x)**2,c=v.M*x/I,s=v.n*v.M*(v.d-x)/I;return{o:[`x = ${f(x,3)} in`,`I = ${f(I,1)} in⁴`,`σ concrete = ${f(c,3)} ksi (C)`,`σ steel = ${f(s,2)} ksi (T)`],g:{Y:v.d,x:'تنش معادل بتن σ (ksi)',y:'فاصله از محور خنثی y (in)',s:[{n:'بتن (فشاری)',p:[[x,-c],[0,0]]},{n:`فولاد در عمق میلگرد: σs = ${f(s,2)} ksi (رسم‌شده σs/n)`,p:[[x-v.d,0],[x-v.d,s/v.n]]}]}}}},
+conc:{t:'بتن مسلح (مثال ۴-۴)',p:[['M','M (kip·in)',0,100,1,40],['b','عرض b (in)',6,24,1,12],['d','عمق میلگرد d (in)',2,10,.25,4],['D','قطر میلگرد (in)',.25,1.25,.125,.625],['k','تعداد میلگرد',1,6,1,2],['n','n = Es/Ec',5,12,.01,8.06]],
+ c:v=>{const q=v.n*v.k*Math.PI*v.D**2/4,x=(-q+Math.sqrt(q*q+2*v.b*q*v.d))/v.b,I=v.b*x**3/3+q*(v.d-x)**2,c=v.M*x/I,s=v.n*v.M*(v.d-x)/I;return{o:[`x = ${f(x,3)} in`,`I = ${f(I,1)} in⁴`,`σ concrete = ${f(c,3)} ksi (C)`,`σ steel = ${f(s,2)} ksi (T)`],g:{Y:v.d,x:'تنش معادل بتن σ (ksi)',y:'فاصله از محور خنثی y (in)',s:[{n:'بتن (فشاری)',p:[[x,-c],[0,0]]},{n:`فولاد در عمق میلگرد: σs = ${f(s,2)} ksi (رسم‌شده σs/n)`,p:[[x-v.d,0],[x-v.d,s/v.n]],lbl:`σs = ${f(s,2)} ksi`}]}}}},
 ep:{t:'الاستوپلاستیک (مثال ۴-۵ و ۴-۶)',p:[['M','M (kN·m)',-43,43,.1,36.8],['b','b (mm)',20,100,1,50],['c','c (mm)',20,100,1,60],['Y','σY (MPa)',150,400,5,240],['E','E (GPa)',70,210,5,200]],
  c:v=>{const My=2/3*v.b*v.c**2*v.Y/1e6,Mp=1.5*My,sg=v.M<0?-1:1,M=Math.abs(v.M),full=M>=Mp,m=Math.min(M,Mp);const y=full?0:m>My?v.c*Math.sqrt(3-2*m/My):v.c,s=m>My?v.Y:v.Y*m/My,r=m?v.E*y/s:Infinity,el=v.Y*m/My,top=el-s,mid=el*y/v.c-s;
-const g={x:'تنش σ (MPa)',y:'فاصله از محور خنثی y (mm)',s:[{n:'زیر بار',p:[[v.c,-sg*s],[y,-sg*s],[-y,sg*s],[-v.c,sg*s]]},{n:'پس‌ماند (پس از باربرداری)',p:[[v.c,sg*top],[y,sg*mid],[-y,-sg*mid],[-v.c,-sg*top]]}]};
+const g={x:'تنش σ (MPa)',y:'فاصله از محور خنثی y (mm)',s:[{n:'زیر بار',p:[[v.c,-sg*s],[y,-sg*s],[-y,sg*s],[-v.c,sg*s]]},{n:'باربرداری الاستیک',p:[[v.c,sg*el],[-v.c,-sg*el]]},{n:'پس‌ماند (پس از باربرداری)',p:[[v.c,sg*top],[y,sg*mid],[-y,-sg*mid],[-v.c,-sg*top]]}]};
 return{o:[`My = ${f(My)} kN·m , Mp = ${f(Mp)} kN·m`,...(full?['M ≥ Mp : fully plastic']:[`yY = ${f(y)} mm`,`ρ = ${f(sg*r)} m`]),`residual σ(c) = ${f(sg*top)} MPa`,`residual σ(yY) = ${f(sg*mid)} MPa`,...(!full&&mid<-1e-9?[`residual ρ = ${f(sg*y*v.E/-mid,0)} m`]:[])],g}}},
 ecc:{t:'بار خارج از مرکز (مثال ۴-۷)',p:[['P','P (lb)',-500,500,5,160],['D','قطر d (in)',.25,1,.05,.5],['e','خروج از مرکز e (in)',0,2,.01,.65]],
  c:v=>{const r=v.D/2,s0=v.P/(Math.PI*r*r),I=Math.PI*r**4/4,sm=v.P*v.e*r/I;return{o:[`σ0 = ${f(s0,0)} psi`,`σm = ${f(sm,0)} psi`,`σ max = ${f(Math.max(s0+sm,s0-sm),0)} psi`,`σ min = ${f(Math.min(s0+sm,s0-sm),0)} psi`,`y0 = ${f(r*s0/sm,4)} in`],g:{x:'تنش σ (psi)',y:'فاصله از مرکز مقطع y (in)',s:[{n:'توزیع تنش',p:[[r,s0-sm],[-r,s0+sm]]}]}}}},
 pmax:{t:'حداکثر بار مجاز (مسئله ۴-۸)',p:[['t','مجاز کششی (MPa)',10,100,1,30],['c','مجاز فشاری (MPa)',40,250,5,120],['d','خروج از مرکز d (mm)',5,80,1,28],['P','بار اعمالی P (kN)',-150,150,1,77]],
  c:v=>{const a=1/3e-3,m=v.d/1000/868e-9,A=-a+m*.022,B=a+m*.038,p=v.t*1e3/A,q=v.c*1e3/B;return{o:[`PA = ${A>0?f(p):'—'} kN`,`PB = ${f(q)} kN`,`Pmax = ${f(A>0?Math.min(p,q):q)} kN`,`σA = ${f(v.P*A/1000)} MPa , σB = ${f(-v.P*B/1000)} MPa`],g:(P=>({x:'تنش σ (MPa)',y:'فاصله از محور مرکزی y (mm)',lim:[v.t,-v.c],s:[{n:'توزیع تنش (A بالا، B پایین)',p:[[22,P*A/1000],[-38,-P*B/1000]]}]}))(v.P)}}},
 uns:{t:'خمش نامتقارن (مثال ۴-۸)',p:[['M','M (lb·in)',-5000,5000,50,1600],['q','زاویه θ (درجه)',0,90,1,30],['b','b (in)',.5,4,.1,1.5],['h','h (in)',1,8,.1,3.5]],
- c:v=>{const t=v.q*Math.PI/180,Iz=v.b*v.h**3/12,Iy=v.h*v.b**3/12,a=v.M*Math.cos(t)*v.h/2/Iz,d=v.M*Math.sin(t)*v.b/2/Iy,ph=v.q==90?90:Math.atan(Iz/Iy*Math.tan(t))*180/Math.PI;return{o:[`σ (Mz) = ${f(a)} psi`,`σ (My) = ${f(d)} psi`,`σ max = ${f(Math.abs(a)+Math.abs(d))} psi`,`φ = ${f(ph)}°`],g:{x:'تنش σ (psi)',y:'فاصله از محور مرکزی y (in)',s:[{n:'وجه AD',p:[[v.h/2,d-a],[-v.h/2,d+a]]},{n:'وجه BE',p:[[v.h/2,-d-a],[-v.h/2,a-d]]}]}}}}};
-const map={15:'flex',18:'comp',21:'conc',30:'ep',34:'ecc',36:'pmax',44:'uns'};
-let i=0,open=false,cur=null;const ink={},vals={},cv=$('cv'),g=cv.getContext('2d'),fr=$('frame');
-const key=()=>i+$('board').value,list=()=>ink[key()]||=[];
-function redraw(){g.clearRect(0,0,1440,810);for(const s of list()){g.globalCompositeOperation=s.t=='er'?'destination-out':'source-over';g.globalAlpha=s.t=='hl'?.35:1;g.lineWidth={pen:4,hl:24,er:40}[s.t];g.lineCap=g.lineJoin='round';g.strokeStyle=s.c;g.beginPath();s.p.forEach((p,k)=>k?g.lineTo(...p):g.moveTo(...p));g.stroke()}}
+ c:v=>{const t=v.q*Math.PI/180,Iz=v.b*v.h**3/12,Iy=v.h*v.b**3/12,a=v.M*Math.cos(t)*v.h/2/Iz,d=v.M*Math.sin(t)*v.b/2/Iy,ph=v.q==90?90:Math.atan(Iz/Iy*Math.tan(t))*180/Math.PI;return{o:[`σ (Mz) = ${f(a)} psi`,`σ (My) = ${f(d)} psi`,`σ max = ${f(Math.abs(a)+Math.abs(d))} psi`,`φ = ${f(ph)}°`],g:{x:'تنش σ (psi)',y:'فاصله از محور مرکزی y (in)',s:[{n:'وجه AD',pts:['D','A'],p:[[v.h/2,d-a],[-v.h/2,d+a]]},{n:'وجه BE',pts:['E','B'],p:[[v.h/2,-d-a],[-v.h/2,a-d]]}]}}}}};
+const map={13:'flex',14:'flex',15:'flex',17:'comp',18:'comp',20:'conc',21:'conc',28:'ep',29:'ep',30:'ep',32:'ecc',33:'ecc',34:'ecc',35:'pmax',36:'pmax',42:'uns',43:'uns',44:'uns'};
+let tool='',i=0,open=false,cur=null;const ink={},vals={},cv=$('cv'),g=cv.getContext('2d'),fr=$('frame');
+const key=()=>i,list=()=>ink[key()]||=[];
+const W_={pen:4,mk:11,hl:24,er:40};
+function paint(c,strokes){for(const s of strokes){c.globalCompositeOperation=s.t=='er'?'destination-out':'source-over';c.globalAlpha=s.t=='hl'?.35:1;c.lineWidth=s.w;c.lineCap=c.lineJoin='round';c.strokeStyle=s.c;c.beginPath();s.p.forEach((p,k)=>k?c.lineTo(...p):c.moveTo(...p));c.stroke()}}
+function redraw(){g.clearRect(0,0,1440,810);paint(g,list())}
+const width=(t,size)=>W_[t]*size/2;
 const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*1440/r.width,(e.clientY-r.top)*810/r.height]};
-cv.onpointerdown=e=>{const t=$('tool').value;if(t=='las')return;cv.setPointerCapture(e.pointerId);cur={t,c:$('col').value,p:[pos(e),pos(e)]};list().push(cur);redraw()};
+cv.onpointerdown=e=>{const t=tool;if(t!='pen')return;cv.setPointerCapture(e.pointerId);cur={t,w:width(t,+$('size').value),c:$('col').value,p:[pos(e),pos(e)]};list().push(cur);redraw()};
 cv.onpointermove=e=>{if(cur){cur.p.push(pos(e));redraw()}};cv.onpointerup=cv.onpointercancel=()=>cur=null;
-fr.addEventListener('pointermove',e=>{const d=$('dot'),r=fr.getBoundingClientRect();d.hidden=$('tool').value!='las';d.style.left=e.clientX-r.left+'px';d.style.top=e.clientY-r.top+'px'});
-function diagram(d,fx){if(!d)return'';const C=['#086b6c','#c2571a'],all=d.s.flatMap(q=>q.p),lim=d.lim||[];
-const Y=d.Y||Math.max(...all.map(p=>Math.abs(p[0])))||1,X=fx||Math.max(...all.map(p=>Math.abs(p[1])),...lim.map(Math.abs))||1;
-const px=v=>220+v/X*150,py=y=>145-y/Y*110,n=v=>+v.toPrecision(3);let h='';
-for(const t of[-1,-.5,0,.5,1])h+=`<path d="M${px(t*X)} 30V260M70 ${py(t*Y)}H370" stroke="${t?'#ddd':'#000'}" stroke-width="${t?1:3}" fill="none"/><text x="${px(t*X)}" y="275" text-anchor="middle" direction="ltr">${n(t*X)}</text><text x="64" y="${py(t*Y)+4}" text-anchor="end" direction="ltr">${n(t*Y)}</text>`;
-for(const v of lim)h+=`<path d="M${px(v)} 30V260" stroke="#d92e42" stroke-dasharray="5 4"/>`;
-d.s.forEach((q,k)=>{const pts=q.p.map(p=>`${px(p[1])},${py(p[0])}`).join(' ');h+=`<polygon points="${px(0)},${py(q.p[0][0])} ${pts} ${px(0)},${py(q.p.at(-1)[0])}" fill="${C[k]}22"/><polyline points="${pts}" fill="none" stroke="${C[k]}" stroke-width="2.5"/>`});
-return`<svg viewBox="0 0 400 310" role="img" aria-label="${d.x} بر حسب ${d.y}"><text x="220" y="18" text-anchor="middle" direction="rtl">چپ: فشار (منفی) ، راست: کشش (مثبت)</text>${h}<text x="220" y="298" text-anchor="middle" direction="rtl">${d.x}</text><text transform="translate(16 145) rotate(-90)" text-anchor="middle" direction="rtl">${d.y}</text></svg><div class="leg">${d.s.map((q,k)=>`<span><i style="background:${C[k]}"></i>${q.n}</span>`).join('')}${lim.length?'<span><i style="background:#d92e42"></i>حد تنش مجاز</span>':''}</div>`}
+fr.addEventListener('pointermove',e=>{const d=$('dot'),r=fr.getBoundingClientRect();d.hidden=tool!='las';d.style.left=e.clientX-r.left+'px';d.style.top=e.clientY-r.top+'px'});
+function diagram(d,fx){if(!d)return'';const C=['#0b4f8a','#d9690b','#1f7a45'],all=d.s.flatMap(q=>q.p),lim=d.lim||[];
+const nice=v=>{const e=10**Math.floor(Math.log10(v)),m=v/e;return(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*e},n=v=>+(+v).toPrecision(4),lab=v=>(v>0?'+':'')+(+v.toFixed(Math.abs(v)>=1000?0:Math.abs(v)>=100?1:2));
+const yM=d.Y||Math.max(...all.map(p=>Math.abs(p[0])))||1,xM=fx||Math.max(...all.map(p=>Math.abs(p[1])),...lim.map(Math.abs))||1;
+const xs=nice(xM/3),X=Math.ceil(xM*1.12/xs)*xs,ys=nice(yM/3),Y=yM*1.14,L_=56,R=386,T=40,B=262,cx=(L_+R)/2,cy=(T+B)/2;
+const px=v=>cx+v/X*(R-L_)/2,py=y=>cy-y/Y*(B-T)/2,f1=v=>v.toFixed(1);
+const txt=(t,x,y,o={})=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${o.a||'middle'}" direction="${o.rtl?'rtl':'ltr'}" style="font-size:${o.s||10}px;font-weight:${o.w||400};fill:${o.c||'#33475b'}${o.halo?';paint-order:stroke;stroke:#fff;stroke-width:3px':''}">${t}</text>`;
+const ln=(x1,y1,x2,y2,c,w=1,dash='')=>`<path d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}" stroke="${c}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''} fill="none"/>`;
+let h=`<rect x="0" y="0" width="400" height="312" fill="#fff"/><rect x="${L_}" y="${T}" width="${R-L_}" height="${B-T}" fill="#fbfcfe" stroke="#64788a"/>`;
+// شبکه‌ی اصلی و فرعی
+for(let k=Math.round(-X/xs*5);k<=Math.round(X/xs*5);k++){const x=px(k*xs/5),major=k%5==0;h+=ln(x,T,x,B,major?'#d3dde6':'#eef2f6',major?1:.6);if(major)h+=ln(x,B,x,B+4,'#33475b')+txt(n(k*xs/5),x,B+15)}
+for(let k=Math.ceil(-Y/ys*5);k<=Math.floor(Y/ys*5);k++){const y=py(k*ys/5),major=k%5==0;h+=ln(L_,y,R,y,major?'#d3dde6':'#eef2f6',major?1:.6);if(major)h+=ln(L_-4,y,L_,y,'#33475b')+txt(n(k*ys/5),L_-7,y+3.5,{a:'end'})}
+// ناحیه‌ی تنش: قرمز کشش، آبی فشار
+const split=p=>{const o=[];for(let i=0;i<p.length-1;i++){const[a,b]=[p[i],p[i+1]];if(a[1]*b[1]<0){const u=a[1]/(a[1]-b[1]),m=[a[0]+(b[0]-a[0])*u,0];o.push([a,m],[m,b])}else o.push([a,b])}return o};
+d.s.forEach((q,k)=>{for(const[a,b]of split(q.p)){if(a[0]==b[0])continue;const col=d.s.length==1||k==0?((a[1]+b[1])>0?'#d92d3a':'#2563c9'):C[k];
+ h+=`<path d="M${f1(px(0))} ${f1(py(a[0]))}L${f1(px(a[1]))} ${f1(py(a[0]))}L${f1(px(b[1]))} ${f1(py(b[0]))}L${f1(px(0))} ${f1(py(b[0]))}Z" fill="${col}" opacity="${k?.07:.14}"/>`}});
+// بردارهای تنش روی توزیع اصلی
+const head=(x,y,dir,c)=>`<path d="M${f1(x)} ${f1(y)}l${-6*dir} -3v6z" fill="${c}"/>`;
+{const p=d.s[0].p,lo=Math.min(...p.map(q=>q[0])),hi=Math.max(...p.map(q=>q[0]));for(let j=1;j<10;j++){const y=lo+(hi-lo)*j/10;for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];if(a[0]==b[0]||(y-a[0])*(y-b[0])>0)continue;const s=a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]),x=px(s);
+ if(Math.abs(x-px(0))>8){const c=s>0?'#d92d3a':'#2563c9';h+=ln(px(0),py(y),x-5*Math.sign(s),py(y),c,1)+head(x,py(y),Math.sign(s),c)}break}}}
+// محورهای صفر
+h+=ln(px(0),T,px(0),B,'#000',2.5)+ln(L_,py(0),R,py(0),'#000',2.5);
+for(const v of lim)h+=ln(px(v),T,px(v),B,'#c8102e',1.4,'6 4')+txt(`حد \u200E${lab(v)}`,px(v),T+11,{rtl:1,c:'#c8102e',w:700,s:9,halo:1});
+d.s.forEach((q,k)=>{h+=`<polyline points="${q.p.map(p=>`${f1(px(p[1]))},${f1(py(p[0]))}`).join(' ')}" fill="none" stroke="${C[k]}" stroke-width="2.4" stroke-linejoin="round"/>`});
+// مقادیر نقاط کلیدی
+const used=[],put=(t,x,y,c,a)=>{const w=t.length*5.6+4;let X0=a=='start'?x:a=='end'?x-w:x-w/2;X0=Math.max(L_+2,Math.min(R-w-2,X0));let Y0=Math.max(T+9,Math.min(B-3,y));
+ for(let i=1;i<9&&used.some(u=>X0<u[0]+u[2]&&X0+w>u[0]&&Math.abs(Y0-u[1])<11);i++)Y0=Math.max(T+9,Math.min(B-3,y+(i%2?1:-1)*Math.ceil(i/2)*11));used.push([X0,Y0,w]);return txt(t,X0,Y0,{a:'start',c,w:700,halo:1})};
+d.s.forEach((q,k)=>{const seen=new Set();q.p.forEach((p,i)=>{if(Math.abs(p[1])<X*.004)return;const key=Math.abs(p[0]).toFixed(3)+'/'+p[1].toFixed(2)+Math.sign(p[0]);if(seen.has(key)||(i&&q.p[i-1][1]==p[1]&&Math.abs(q.p[i-1][0]-p[0])<yM*.01))return;seen.add(key);
+ h+=`<circle cx="${f1(px(p[1]))}" cy="${f1(py(p[0]))}" r="3" fill="#fff" stroke="${C[k]}" stroke-width="1.8"/>`+put(q.lbl?q.lbl:(q.pts?q.pts[i]+': ':'')+lab(p[1]),px(p[1])+(p[1]>0?6:-6),py(p[0])+(p[0]>0?-5:12),C[k],p[1]>0?'start':'end')})});
+// محل تار خنثی (σ = 0)
+for(const[a,b]of split(d.s[0].p))if(b[1]===0&&a[1]!==0&&a[0]!==b[0]){const y=b[0];if(Math.abs(y)>yM*.02)h+=ln(L_,py(y),R,py(y),'#6b3fc4',1.2,'5 3');h+=put(Math.abs(y)>yM*.005?`N.A.  y = ${n(+y.toPrecision(3))}`:'N.A.',R-4,py(y)-5,'#6b3fc4','end');break}
+h+=txt('فشار (−)',L_+4,T-8,{rtl:1,a:'end',c:'#2563c9',w:700})+txt('کشش (+)',R-4,T-8,{rtl:1,a:'start',c:'#d92d3a',w:700})+txt('توزیع تنش نرمال در ارتفاع مقطع',cx,16,{rtl:1,w:700,s:11.5,c:'#12283c'});
+h+=txt(d.x,cx,B+33,{rtl:1,w:700,s:11})+`<g transform="translate(14 ${cy}) rotate(-90)">${txt(d.y,0,0,{rtl:1,w:700,s:11})}</g>`;
+return`<svg viewBox="0 0 400 302" xmlns="http://www.w3.org/2000/svg" style="border:1px solid #c5d2dd;font-variant-numeric:tabular-nums" role="img" aria-label="${d.x} بر حسب ${d.y}">${h}</svg><div class="leg">${d.s.map((q,k)=>`<span><i style="background:${C[k]}"></i>${q.n}</span>`).join('')}${lim.length?'<span><i style="background:#c8102e"></i>حد تنش مجاز</span>':''}</div>`}
 function calc(k,v=vals[k],fx){const r=L[k].c(v);$('out').innerHTML=r.o.join('<br>');$('dg').innerHTML=diagram(r.g,fx)}
 const V={flex:'M',comp:'M',conc:'M',ep:'M',ecc:'P',pmax:'P',uns:'M'};let raf=0,listMode=false,playing=null;
 function show(k,x){const e=$('lab').querySelector(`[data-k="${V[k]}"]`),t=+(+x).toFixed(2);e.value=x;e.previousElementSibling.textContent=t}
@@ -116,11 +291,31 @@ T.forEach((t,n)=>$('toc').insertAdjacentHTML('beforeend',`<button data-go="${n}"
 document.onclick=e=>{if(e.target.closest('[data-list]')){listMode=true;lab()}const q=e.target.closest('[data-q]');if(q)setQ(q.dataset.q=='1');const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)};
 $('next').onclick=()=>go(i+1);$('prev').onclick=()=>go(i-1);$('bt').onclick=()=>$('toc').hidden^=1;
 $('bw').onclick=()=>{open=!open;$('bw').setAttribute('aria-pressed',open);lab()};
-$('tool').onchange=()=>{fr.classList.toggle('draw',!['','las'].includes($('tool').value));$('dot').hidden=true};
-$('undo').onclick=()=>{list().pop();redraw()};$('clr').onclick=()=>{ink[key()]=[];redraw()};
-$('board').onchange=()=>{fr.classList.remove('white','black');if($('board').value)fr.classList.add($('board').value);redraw()};
+$('clr').onclick=()=>{ink[key()]=[];redraw()};
+const dotSize=(el,v,col)=>{const px=v*7;el.style.background=col;el.style.width=el.style.height=px+'px';el.style.margin=-px/2+'px';el.style.boxShadow=`0 0 ${px}px ${px*.4}px ${col}66`};
+function szdot(){const d=$('szdot'),v=+$('size').value,px=tool=='las'?v*7:Math.min(22,width('pen',v)*fr.clientWidth/1440);d.style.width=d.style.height=Math.max(3,px)+'px';d.style.background=$('col').value;dotSize($('dot'),v,$('col').value)}
+$('size').oninput=$('col').oninput=szdot;
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=tool==b.dataset.tool?'':b.dataset.tool;fr.classList.toggle('draw',tool=='pen');$('dot').hidden=true;cur=null;document.querySelectorAll('[data-tool]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tool==tool));szdot()});
+document.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{$('col').value=b.dataset.sw;szdot()});szdot();
+// تخته‌ی مستقل
+const bv=$('bcv'),bg=bv.getContext('2d'),bs=$('bstage'),boards={white:[],black:[]};let bname='white',btool='pen',bcur=null;
+function bdraw(){const r=devicePixelRatio||1,w=bs.clientWidth,h=bs.clientHeight;if(bv.width!=Math.round(w*r)||bv.height!=Math.round(h*r)){bv.width=Math.round(w*r);bv.height=Math.round(h*r)}
+ bg.setTransform(r,0,0,r,0,0);bg.clearRect(0,0,w,h);paint(bg,boards[bname])}
+function bset(n){bname=n;bcur=null;bs.className=n;$('bcol').value=n=='white'?'#111111':'#ffffff';bdot();document.querySelectorAll('[data-board]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.board==n));bdraw()}
+function bpick(t){btool=t;$('bdot').hidden=true;document.querySelectorAll('[data-btool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.btool==t))}
+const bpos=e=>{const r=bv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+bv.onpointerdown=e=>{if(btool=='las')return;bv.setPointerCapture(e.pointerId);const p=bpos(e);bcur={t:btool,w:width(btool,+$('bsize').value),c:$('bcol').value,p:[p,p]};boards[bname].push(bcur);bdraw()};
+bv.onpointermove=e=>{const d=$('bdot'),[x,y]=bpos(e);d.hidden=btool!='las';d.style.left=x+'px';d.style.top=y+'px';if(bcur){bcur.p.push([x,y]);bdraw()}};
+bv.onpointerup=bv.onpointercancel=()=>bcur=null;bv.onpointerleave=()=>$('bdot').hidden=true;
+document.querySelectorAll('[data-btool]').forEach(b=>b.onclick=()=>bpick(b.dataset.btool));
+document.querySelectorAll('[data-board]').forEach(b=>b.onclick=()=>bset(b.dataset.board));
+const bdot=()=>dotSize($('bdot'),+$('bsize').value,$('bcol').value);$('bsize').oninput=$('bcol').oninput=bdot;
+document.querySelectorAll('[data-bsw]').forEach(b=>b.onclick=()=>{$('bcol').value=b.dataset.bsw;bdot()});
+$('bundo').onclick=()=>{boards[bname].pop();bdraw()};$('bclr').onclick=()=>{boards[bname]=[];bdraw()};
+$('bb').onclick=()=>{$('bdlg').showModal();bset(bname);bpick(btool)};$('bx').onclick=()=>$('bdlg').close();
+addEventListener('resize',()=>{if($('bdlg').open)bdraw()});
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
-onkeydown=e=>{if($('adlg').open||$('vdlg').open||/INPUT|SELECT/.test(e.target.tagName))return;if(['ArrowLeft','PageDown'].includes(e.key))go(i+1);if(['ArrowRight','PageUp'].includes(e.key))go(i-1)};
+onkeydown=e=>{if($('bdlg').open||$('adlg').open||$('vdlg').open||/INPUT|SELECT/.test(e.target.tagName))return;if(['ArrowLeft','PageDown'].includes(e.key))go(i+1);if(['ArrowRight','PageUp'].includes(e.key))go(i-1)};
 const vv=$('vv');
 vv.onerror=()=>{if(!vv.getAttribute('src'))return;if(tries.length){vv.src=tries.shift();return}
  const n=vv.getAttribute('src').replace('videos/','');$('vmsg').textContent=`فیلم ${n} پیدا نشد یا مرورگر نمی‌تواند آن را پخش کند. فیلم را با همین نام کنار فایل HTML (یا در پوشه‌ی videos) بگذارید. فرمت مناسب: MP4 با کدک H.264.`;$('vmsg').hidden=false};
@@ -256,5 +451,153 @@ $('adlg').onclose=()=>{aStop();lab()};
 let drag=null;ac.onpointerdown=e=>{drag=[e.clientX,e.clientY];ac.setPointerCapture(e.pointerId)};ac.onpointerup=ac.onpointercancel=()=>drag=null;
 ac.onpointermove=e=>{if(!drag||A.k=='ecc')return;A.yaw=cl(A.yaw+(e.clientX-drag[0])*.008,-1.2,1.2);A.pit=cl(A.pit+(e.clientY-drag[1])*.006,0,1.2);drag=[e.clientX,e.clientY];refit();frame(A.cur)};
 addEventListener('resize',()=>{if($('adlg').open)frame(A.cur)});
+const beamStudio=document.getElementById('beamStudio');
+document.getElementById('bsOpen').addEventListener('click',()=>{beamStudio.hidden=false;document.body.style.overflow='hidden'});
+document.getElementById('bsBack').addEventListener('click',()=>{beamStudio.hidden=true;document.body.style.overflow=''});
+const formulaDlg=document.getElementById('formulaDlg');
+document.getElementById('formulaOpen').addEventListener('click',()=>formulaDlg.showModal());
+document.getElementById('formulaClose').addEventListener('click',()=>formulaDlg.close());
+formulaDlg.addEventListener('click',e=>{if(e.target===formulaDlg)formulaDlg.close()});
 go(0);
-</script></body></html>
+</script><script>(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const root=$('beamStudio'); if(!root) return;
+const ids=['bsLength','bsE','bsSupport','bsSection','bsRectDims','bsCircleDims','bsIDims','bsB','bsH','bsD','bsBF','bsTF','bsTW','bsHI','bsNewLoad','bsAddLoad','bsLoadList','bsScale','bsScaleLabel','bsCanvas','bsMaxDef','bsDefAt','bsMaxM','bsMaxStress','bsI','bsReactions','bsStatus','bsAnimate','bsReset','bs3DOverlay','bs3DCanvas','bs3DClose','bs3DPlay','bs3DResetView'];
+const el=Object.fromEntries(ids.map(k=>[k,$(k)]));
+const state={known:new Set(),anim:null,shown:null,loads:[],next:1,result:null,raf:0,angle:0,zoom:1};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const num=(id)=>Number(el[id].value);
+const fmt=(x,n=3)=>Number.isFinite(x)?x.toFixed(n):'—';
+function section(){const t=el.bsSection.value;let I,A,c,desc;
+ if(t==='rect'){let b=num('bsB')/1000,h=num('bsH')/1000;A=b*h;I=b*h**3/12;c=h/2;desc=`مستطیل ${b*1000}×${h*1000} mm`;}
+ else if(t==='circle'){let d=num('bsD')/1000;A=Math.PI*d*d/4;I=Math.PI*d**4/64;c=d/2;desc=`دایره توپر، قطر ${d*1000} mm`;}
+ else {let b=num('bsBF')/1000,tf=num('bsTF')/1000,tw=num('bsTW')/1000,h=num('bsHI')/1000;if(2*tf>=h||tw>=b)throw Error('ابعاد مقطع I معتبر نیستند.');A=2*b*tf+tw*(h-2*tf);I=(b*h**3-(b-tw)*(h-2*tf)**3)/12;c=h/2;desc=`مقطع I متقارن، ارتفاع ${h*1000} mm`;}
+ if(!(I>0&&A>0&&c>0))throw Error('ابعاد مقطع باید مثبت باشند.');return {I,A,c,desc};}
+function addLoad(){const type=el.bsNewLoad.value,id=state.next++;const L=num('bsLength');let data={id,type,P:type==='point'?10:undefined,q:type==='udl'?5:undefined,q1:type==='linear'?0:undefined,q2:type==='linear'?5:undefined,M:type==='moment'?10:undefined,a:(type==='udl'||type==='linear'?0:L/2),b:L};state.loads.push(data);renderLoads();solve();}
+function renderLoads(){el.bsLoadList.innerHTML='';const L=num('bsLength');state.loads.forEach((q)=>{const box=document.createElement('div');box.className='bs-loaditem';const title={point:'نیروی متمرکز',udl:'بار گسترده یکنواخت',linear:'بار گسترده خطی',moment:'گشتاور متمرکز'}[q.type];
+ const fields=q.type==='point'?`<label>مقدار P (kN)<input data-k="P" type="number" step="any" value="${q.P}"></label><label>موقعیت a (m)<input data-k="a" type="number" step="any" value="${q.a}"></label>`:q.type==='moment'?`<label>گشتاور M (kN·m)<input data-k="M" type="number" step="any" value="${q.M}"></label><label>موقعیت a (m)<input data-k="a" type="number" step="any" value="${q.a}"></label>`:q.type==='udl'?`<label>شدت q (kN/m)<input data-k="q" type="number" step="any" value="${q.q}"></label><label>از a (m)<input data-k="a" type="number" step="any" value="${q.a}"></label><label>تا b (m)<input data-k="b" type="number" step="any" value="${q.b}"></label>`:`<label>شدت ابتدا q₁ (kN/m)<input data-k="q1" type="number" step="any" value="${q.q1}"></label><label>شدت انتها q₂ (kN/m)<input data-k="q2" type="number" step="any" value="${q.q2}"></label><label>از a (m)<input data-k="a" type="number" step="any" value="${q.a}"></label><label>تا b (m)<input data-k="b" type="number" step="any" value="${q.b}"></label>`;
+ box.innerHTML=`<div class="bs-loadhead"><span>${title} #${q.id}</span><div class="bs-loadactions"><button type="button" class="bs-direction">${q.sign===-1?'＋ مثبت':'− منفی'}</button><button type="button" class="bs-delete">حذف</button></div></div><div class="bs-grid2">${fields}</div><small class="bs-muted">مقدار مثبت نیرو رو به پایین و گشتاور مثبت پادساعتگرد است.</small>`;
+ box.querySelector('.bs-direction').onclick=()=>{q.sign=q.sign===-1?1:-1;renderLoads();solve();};
+ box.querySelector('.bs-delete').onclick=()=>{state.loads=state.loads.filter(x=>x.id!==q.id);state.known.delete(q.id);renderLoads();solve();};
+ box.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{q[inp.dataset.k]=Number(inp.value);solve();});el.bsLoadList.appendChild(box);});}
+function solveLinear(A,b){const n=b.length;A=A.map((r,i)=>[...r,b[i]]);for(let k=0;k<n;k++){let p=k;for(let i=k+1;i<n;i++)if(Math.abs(A[i][k])>Math.abs(A[p][k]))p=i;if(Math.abs(A[p][k])<1e-12)throw Error('مدل ناپایدار است؛ شرایط تکیه‌گاهی را بررسی کنید.');[A[k],A[p]]=[A[p],A[k]];let d=A[k][k];for(let j=k;j<=n;j++)A[k][j]/=d;for(let i=0;i<n;i++)if(i!==k){let f=A[i][k];if(f)for(let j=k;j<=n;j++)A[i][j]-=f*A[k][j];}}return A.map(r=>r[n]);}
+function hermite(x,L){let r=x/L;return [1-3*r*r+2*r*r*r,L*(r-2*r*r+r*r*r),3*r*r-2*r*r*r,L*(-r*r+r*r*r)];}
+function dHermite(x,L){let r=x/L;return [(-6*r+6*r*r)/L,1-4*r+3*r*r,(6*r-6*r*r)/L,-2*r+3*r*r];}
+function model(){const L=num('bsLength'),E=num('bsE')*1e9,sec=section();if(!(L>0&&E>0))throw Error('طول و مدول الاستیسیته باید مثبت باشند.');
+ for(const q of state.loads){if(!Number.isFinite(q.a)||q.a<0||q.a>L)throw Error('موقعیت هر بار باید بین صفر و طول تیر باشد.');if((q.type==='udl'||q.type==='linear')&&(!Number.isFinite(q.b)||q.b<=q.a||q.b>L))throw Error('برای بار گسترده باید ۰ ≤ a < b ≤ L باشد.');}
+ const N=80,ne=N,nn=N+1,dx=L/N,nd=2*nn,K=Array.from({length:nd},()=>new Float64Array(nd)),F=new Float64Array(nd),EI=E*sec.I;
+ for(let e=0;e<ne;e++){let le=dx,k=[[12,6*le,-12,6*le],[6*le,4*le*le,-6*le,2*le*le],[-12,-6*le,12,-6*le],[6*le,2*le*le,-6*le,4*le*le]].map(row=>row.map(v=>v*EI/le**3)),ix=[2*e,2*e+1,2*e+2,2*e+3];for(let i=0;i<4;i++)for(let j=0;j<4;j++)K[ix[i]][ix[j]]+=k[i][j];}
+ const addAt=(x,vec)=>{let e=clamp(Math.floor(x/dx),0,N-1),x0=e*dx,local=clamp(x-x0,0,dx),h=hermite(local,dx),ix=[2*e,2*e+1,2*e+2,2*e+3];for(let i=0;i<4;i++)F[ix[i]]+=vec*h[i];};
+ const gauss=[[-.9061798459,.2369268851],[-.5384693101,.4786286705],[0,.5688888889],[.5384693101,.4786286705],[.9061798459,.2369268851]];
+ for(const q of state.loads){let sign=q.sign||1;if(q.type==='point'){let x=clamp(q.a,0,L),P=-(q.P||0)*sign*1000;let e=clamp(Math.floor(x/dx),0,N-1),xl=x-e*dx,h=hermite(xl,dx),ix=[2*e,2*e+1,2*e+2,2*e+3];for(let i=0;i<4;i++)F[ix[i]]+=P*h[i];}
+ else if(q.type==='moment'){let x=clamp(q.a,0,L),C=(q.M||0)*sign*1000,e=clamp(Math.floor(x/dx),0,N-1),xl=x-e*dx,dn=dHermite(xl,dx),ix=[2*e,2*e+1,2*e+2,2*e+3];for(let i=0;i<4;i++)F[ix[i]]+=C*dn[i];}
+ else {let a=clamp(q.a,0,L),b=clamp(q.b,0,L);if(b<=a)throw Error('بازه بار گسترده باید b بزرگ‌تر از a باشد.');for(let e=0;e<N;e++){let x0=e*dx,x1=x0+dx,lo=Math.max(a,x0),hi=Math.min(b,x1);if(hi<=lo)continue;for(const [g,w] of gauss){let x=(lo+hi)/2+g*(hi-lo)/2,r=(x-a)/(b-a),intensity=q.type==='udl'?(q.q||0):((q.q1||0)*(1-r)+(q.q2||0)*r);let load=-intensity*sign*1000,local=x-x0,h=hermite(local,dx),ix=[2*e,2*e+1,2*e+2,2*e+3],fac=w*(hi-lo)/2;for(let i=0;i<4;i++)F[ix[i]]+=load*h[i]*fac;}}}}
+ let fixed=new Set(),support=el.bsSupport.value;if(support==='cantilever'){fixed.add(0);fixed.add(1);}else if(support==='fixed'){[0,1,2*N,2*N+1].forEach(i=>fixed.add(i));}else if(support==='propped'){[0,1,2*N].forEach(i=>fixed.add(i));}else if(support==='overhang'){fixed.add(2*Math.round(.2*N));fixed.add(2*Math.round(.8*N));}else{fixed.add(0);fixed.add(2*N);}
+ let free=Array.from({length:nd},(_,i)=>i).filter(i=>!fixed.has(i)),Kr=free.map(i=>Float64Array.from(free,j=>K[i][j])),Fr=free.map(i=>F[i]),sol=solveLinear(Kr,Fr),d=new Float64Array(nd);free.forEach((i,j)=>d[i]=sol[j]);let R=Array.from(fixed).sort((a,b)=>a-b).map(i=>({dof:i,value:Array.from({length:nd},(_,j)=>K[i][j]*d[j]).reduce((a,b)=>a+b,0)-F[i]}));
+ let points=[];for(let i=0;i<=N;i++){let x=i*dx,e=Math.min(i,N-1),local=i===N?dx:0,h=hermite(local,dx),ix=[2*e,2*e+1,2*e+2,2*e+3],v=ix.reduce((s,j,k)=>s+h[k]*d[j],0);points.push({x,v});}
+ // Recover section forces from global equilibrium of the left-hand free body.
+ const sectionAt=x=>{let V=0,M=0;for(const rr of R){if(rr.dof%2===0){let xr=(rr.dof/2)*dx;if(xr<=x+1e-10){let f=rr.value/1000;V+=f;M+=f*(x-xr);}}else{let xr=Math.floor(rr.dof/2)*dx;if(xr<=x+1e-10)M-=rr.value/1000;}}
+ for(const q of state.loads){let sg=q.sign||1;if(q.type==='point'&&q.a<=x+1e-10){let f=-(q.P||0)*sg;V+=f;M+=f*(x-q.a);}else if(q.type==='moment'&&q.a<=x+1e-10){M-=(q.M||0)*sg;}else if(q.type==='udl'||q.type==='linear'){let a=clamp(q.a,0,L),b=clamp(q.b,0,L),z=Math.min(x,b);if(z>a){let len=z-a,qa=q.type==='udl'?q.q:q.q1,qb=q.type==='udl'?q.q:q.q2,k=q.type==='udl'?0:(qb-qa)/(b-a),Q=qa*len+.5*k*len*len,first=qa*len*len/2+k*len*len*len/3,force=-sg*Q,centroid=a+(Math.abs(Q)>1e-12?first/Q:len/2);V+=force;M+=force*(x-centroid);}}}
+ return {x,V,M};};
+ // Dense sampling plus paired points around concentrated forces/couples preserves diagram jumps.
+ const xset=new Set();for(let i=0;i<=400;i++)xset.add(L*i/400);for(const q of state.loads)if(q.type==='point'||q.type==='moment'){let e=Math.max(L*1e-7,1e-8);xset.add(clamp(q.a-e,0,L));xset.add(clamp(q.a,0,L));xset.add(clamp(q.a+e,0,L));}const samples=Array.from(xset).sort((a,b)=>a-b).map(sectionAt);
+ let maxDef=points.reduce((a,p)=>Math.abs(p.v)>Math.abs(a.v)?p:a,points[0]),maxM=samples.reduce((a,p)=>Math.abs(p.M)>Math.abs(a.M)?p:a,samples[0]),maxV=samples.reduce((a,p)=>Math.abs(p.V)>Math.abs(a.V)?p:a,samples[0]);return {L,E,sec,points,samples,R,maxDef,maxM,maxV,EI,support};}
+function draw(){const c=el.bsCanvas,ctx=c.getContext('2d'),rect=c.getBoundingClientRect(),dpr=devicePixelRatio||1;if(!rect.width||!rect.height)return;c.width=Math.round(rect.width*dpr);c.height=Math.round(rect.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);let w=rect.width,h=rect.height,r=state.result;ctx.clearRect(0,0,w,h);ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);if(!r)return;let pad=48,y0=h*.57,x0=pad,x1=w-pad,scale=(x1-x0)/r.L,max=Math.max(...r.points.map(p=>Math.abs(p.v)),1e-9),A2=state.anim,sm=t=>t*t*(3-2*t),uv=A2?sm(Math.min(1,A2.u/.75)):1,shown=r.points.map((p,i)=>A2?(A2.from[i]||0)*(1-uv)+p.v*uv:p.v),C=A2?Math.max(max,A2.fromMax):max,sc2=A2?C-(C-max)*sm(clamp((A2.u-.75)/.25,0,1)):max,amp=Math.min(h*.22/sc2,1e6)*num('bsScale')/35;state.shown=shown;ctx.strokeStyle='#9aaab0';ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y0);ctx.stroke();ctx.setLineDash([]);ctx.strokeStyle='#078c9b';ctx.lineWidth=4;ctx.beginPath();r.points.forEach((p,i)=>{let x=x0+p.x*scale,y=y0-shown[i]*amp;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});ctx.stroke();ctx.fillStyle='#263e55';for(const x of (r.support==='overhang'?[.2*r.L,.8*r.L]:r.support==='cantilever'?[0]:r.support==='fixed'?[0,r.L]:[0,r.L])){let xx=x0+x*scale;if(r.support==='cantilever'||r.support==='fixed'||(r.support==='propped'&&x===0)){const d=x<r.L/2?-1:1,a=d<0?xx-14:xx;ctx.save();ctx.fillStyle='#cfd8de';ctx.fillRect(a,y0-34,14,68);ctx.beginPath();ctx.rect(a,y0-34,14,68);ctx.clip();ctx.strokeStyle='#5d7482';ctx.lineWidth=1.2;for(let k=-48;k<50;k+=8){ctx.beginPath();ctx.moveTo(a,y0+k+14);ctx.lineTo(a+14,y0+k);ctx.stroke()}ctx.restore();ctx.fillStyle='#263e55';ctx.fillRect(xx-1.5,y0-34,3,68);continue}ctx.beginPath();ctx.moveTo(xx,y0+7);ctx.lineTo(xx-12,y0+27);ctx.lineTo(xx+12,y0+27);ctx.closePath();ctx.fill();}
+ // Loads: force arrows and signed couple arrows. Positive couple is counter-clockwise.
+  const boxes=[],tag=(t,x,y,col)=>{ctx.save();ctx.direction='ltr';ctx.font='600 11px V,Tahoma,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';const tw=ctx.measureText(t).width+14,cx=clamp(x,tw/2+3,w-tw/2-3),step=y<y0?-21:21;let cy=clamp(y,11,h-11);
+   for(let k=0;k<6&&boxes.some(o=>Math.abs(o[0]-cx)<(o[2]+tw)/2+2&&Math.abs(o[1]-cy)<20);k++)cy+=step;boxes.push([cx,cy,tw]);
+   ctx.beginPath();ctx.roundRect(cx-tw/2,cy-9,tw,18,5);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1;ctx.stroke();ctx.fillStyle=col;ctx.fillText(t,cx,cy+.5);ctx.restore()};
+  const arrowTo=(x,from,to,wd,hw,hl,c1,c2)=>{const d=Math.sign(to-from)||1,L=Math.abs(to-from),n=Math.min(hl,L*.7),g=ctx.createLinearGradient(x-hw,0,x+hw,0);g.addColorStop(0,c2);g.addColorStop(.45,c1);g.addColorStop(1,c2);
+   ctx.beginPath();ctx.moveTo(x-wd/2,from);ctx.lineTo(x+wd/2,from);ctx.lineTo(x+wd/2,to-d*n);ctx.lineTo(x+hw,to-d*n);ctx.lineTo(x,to);ctx.lineTo(x-hw,to-d*n);ctx.lineTo(x-wd/2,to-d*n);ctx.closePath();ctx.fillStyle=g;ctx.fill()};
+  const dist=state.loads.filter(q=>q.type==='udl'||q.type==='linear'),qmax=Math.max(1e-9,...dist.map(q=>q.type==='udl'?Math.abs(q.q):Math.max(Math.abs(q.q1),Math.abs(q.q2))));
+  const n3=v=>+Math.abs(v).toFixed(2);
+  // بار گسترده اول رسم می‌شود تا بار متمرکز روی آن دیده شود
+  for(const q of[...dist,...state.loads.filter(q=>!dist.includes(q))]){const xx=x0+clamp(q.a,0,r.L)*scale,sg=q.sign||1;
+   // بار تازه از بالا (یا پایین) به سمت تیر می‌آید
+   const fresh=A2&&A2.ids.has(q.id),e=fresh?sm(Math.min(1,A2.u/.6)):1,side=sg*(q.P??q.q??q.q2??0)<0?-1:1;ctx.globalAlpha=e;ctx.setTransform(dpr,0,0,dpr,0,q.type==='moment'?0:-(1-e)*40*side*dpr);
+   if(q.type==='point'){const v=sg*q.P;if(!v)continue;const d=v>0?1:-1,from=y0-d*78;arrowTo(xx,from,y0-d*3,6,9,17,'#ff5a63','#a8121f');ctx.beginPath();ctx.arc(xx,y0,3,0,7);ctx.fillStyle='#7d0d17';ctx.fill();tag(`P = ${n3(v)} kN`,xx,from-d*11,'#b51725')}
+   else if(q.type==='moment'){const v=sg*q.M;if(!v)continue;const R=30,ccw=v>0,a0=ccw?Math.PI*.75:Math.PI*.25,sweep=(ccw?-1:1)*Math.PI*1.5,a1=a0+sweep,dir=Math.sign(sweep),head=.42,aEnd=a1-dir*head;
+    ctx.lineCap='round';ctx.beginPath();ctx.arc(xx,y0,R,a0,aEnd,!ccw?false:true);ctx.strokeStyle='#6b3fc4';ctx.lineWidth=5;ctx.stroke();ctx.lineCap='butt';
+    const pt=(a,rr)=>[xx+rr*Math.cos(a),y0+rr*Math.sin(a)];ctx.beginPath();ctx.moveTo(...pt(a1+dir*.1,R));ctx.lineTo(...pt(aEnd,R+9));ctx.lineTo(...pt(aEnd,R-9));ctx.closePath();ctx.fillStyle='#6b3fc4';ctx.fill();
+    ctx.beginPath();ctx.arc(xx,y0,4.5,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=2.5;ctx.stroke();tag(`M = ${n3(v)} kN·m ${ccw?'↺':'↻'}`,xx,y0-R-19,'#5a2fb0')}
+   else{const qa=sg*(q.type==='udl'?q.q:q.q1),qb=sg*(q.type==='udl'?q.q:q.q2),xb=x0+clamp(q.b,0,r.L)*scale,ya=y0-qa/qmax*46,yb=y0-qb/qmax*46;
+    ctx.beginPath();ctx.moveTo(xx,y0);ctx.lineTo(xx,ya);ctx.lineTo(xb,yb);ctx.lineTo(xb,y0);ctx.closePath();ctx.fillStyle='rgba(36,108,214,.13)';ctx.fill();
+    ctx.beginPath();ctx.moveTo(xx,ya);ctx.lineTo(xb,yb);ctx.strokeStyle='#1d5fc2';ctx.lineWidth=2.5;ctx.stroke();
+    const n=Math.max(1,Math.round((xb-xx)/30));for(let k=0;k<=n;k++){const x=xx+(xb-xx)*k/n,y=ya+(yb-ya)*k/n;if(Math.abs(y-y0)>7)arrowTo(x,y,y0+(y<y0?-2:2),2.2,4.5,9,'#3d86ee','#154a9c')}
+    const txt=q.type==='udl'?`q = ${n3(qa)} kN/m`:`q = ${n3(qa)} → ${n3(qb)} kN/m`,up=(qa+qb)>=0,tx=xx+(xb-xx)*.3;tag(txt,tx,(ya+(yb-ya)*.3)+(up?-13:13),'#1a54ac')}}
+  ctx.globalAlpha=1;ctx.setTransform(dpr,0,0,dpr,0,0);if(A2){ctx.save();ctx.direction='rtl';ctx.font='600 12px V,Tahoma,sans-serif';ctx.textAlign='right';ctx.fillStyle='#078c9b';ctx.fillText('خیز لحظه‌ای: '+fmt(Math.max(...shown.map(Math.abs))*1000,3)+' mm',w-12,40);ctx.restore()}
+  ctx.fillStyle='#172f40';ctx.font='12px sans-serif';ctx.direction='ltr';ctx.textAlign='right';ctx.font='700 13px V,Tahoma,sans-serif';ctx.fillText('L = '+r.L.toFixed(2)+' m',w-12,20);ctx.textAlign='start';}
+function updateUI(){const r=state.result;if(!r)return;el.bsMaxDef.textContent=fmt(Math.abs(r.maxDef.v)*1000,3)+' mm';el.bsDefAt.textContent='در x = '+fmt(r.maxDef.x,2)+' m';el.bsMaxM.textContent=fmt(Math.abs(r.maxM.M),3)+' kN·m';el.bsMaxStress.textContent=fmt(Math.abs(r.maxM.M)*1e3*r.sec.c/r.sec.I/1e6,2)+' MPa';el.bsI.textContent=r.sec.I.toExponential(3)+' m⁴';el.bsReactions.innerHTML='';r.R.forEach(a=>{let s=document.createElement('span');s.className='bs-reaction';s.textContent=(a.dof%2===0?'R':'M')+(Math.floor(a.dof/2)+1)+' = '+fmt(a.value/(a.dof%2===0?1000:1000),3)+(a.dof%2===0?' kN':' kN·m');el.bsReactions.appendChild(s)});el.bsStatus.textContent='حل عددی تیر اویلر–برنولی · ۸۰ المان';draw();}
+function play2D(full,dur=1400){cancelAnimationFrame(state.raf);const r=state.result;if(!r){state.anim=null;return}
+ const from=full?[]:(state.shown||[]).slice(),ids=new Set(state.loads.filter(q=>full||!state.known.has(q.id)).map(q=>q.id));state.known=new Set(state.loads.map(q=>q.id));
+ if(!el.bsCanvas.getBoundingClientRect().width){state.anim=null;return}
+ state.anim={u:0,from,fromMax:Math.max(1e-9,...from.map(Math.abs)),ids};draw();let t0;
+ const step=t=>{t0??=t;state.anim.u=clamp((t-t0)/dur,0,1);if(state.anim.u<1){draw();state.raf=requestAnimationFrame(step)}else{state.anim=null;draw()}};state.raf=requestAnimationFrame(step)}
+function solve(){try{state.result=model();play2D(false);updateUI();el.bsStatus.textContent='محاسبه با موفقیت انجام شد';}catch(e){state.result=null;el.bsStatus.textContent=e.message;el.bsReactions.textContent=e.message;draw();}}
+function chartPopup(){if(!state.result)return;let dlg=document.getElementById('bsDiagramDlg');if(!dlg){dlg=document.createElement('dialog');dlg.id='bsDiagramDlg';dlg.className='formula-dialog';dlg.innerHTML='<div class="vh"><b>نمودار نیروی برشی و لنگر خمشی</b><button type="button" id="bsDiagramClose">✕ بستن</button></div><div style="padding:10px 14px;overflow:auto"><h3>نیروی برشی V (kN)</h3><div class="bs-chart-wrap"><canvas id="bsShearChart"></canvas></div><h3>لنگر خمشی M (kN·m)</h3><div class="bs-chart-wrap"><canvas id="bsMomentChart"></canvas></div><small>محور افقی: x (m). محور قائم: V (kN) و M (kN·m). مقادیر مثبت مطابق تعادل قطعه چپ تیر گزارش شده‌اند؛ گشتاور مثبت نشان‌دهنده خمش افتادگی است. جهش نمودار برش در نیروی متمرکز و جهش نمودار لنگر در گشتاور متمرکز نمایش داده می‌شود.</small></div>';document.body.appendChild(dlg);dlg.querySelector('#bsDiagramClose').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});}
+ dlg.showModal();requestAnimationFrame(()=>{plot('bsShearChart','V','kN');plot('bsMomentChart','M','kN·m')});}
+function plot(id,key,unit){const c=$(id);if(!c)return;const r=state.result,rect=c.getBoundingClientRect(),dpr=devicePixelRatio||1,w=Math.max(360,rect.width||760),h=Math.max(220,rect.height||270);c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.fillStyle='#fff';x.fillRect(0,0,w,h);
+ const raw=r.samples.map(p=>p[key]),vmax=Math.max(1e-9,...raw.map(Math.abs))*1.12, left=66,right=18,top=18,bottom=48,pw=w-left-right,ph=h-top-bottom,y0=top+ph/2;
+ x.font='12px sans-serif';x.fillStyle='#263e55';x.strokeStyle='#dce5e8';x.lineWidth=1;
+ // grid and labelled axes
+ for(let j=0;j<=4;j++){let val=vmax*(1-j/2),yy=top+j*ph/4;x.beginPath();x.moveTo(left,yy);x.lineTo(left+pw,yy);x.stroke();x.textAlign='right';x.fillText(fmt(val,2),left-8,yy+4)}
+ for(let j=0;j<=5;j++){let xx=left+j*pw/5;x.beginPath();x.moveTo(xx,top);x.lineTo(xx,top+ph);x.stroke();x.textAlign='center';x.fillText(fmt(r.L*j/5,2),xx,top+ph+20)}
+ x.strokeStyle='#263e55';x.lineWidth=1.5;x.beginPath();x.moveTo(left,y0);x.lineTo(left+pw,y0);x.moveTo(left,top);x.lineTo(left,top+ph);x.stroke();
+ // draw area to zero and curve
+ x.beginPath();x.moveTo(left,y0);raw.forEach((v,i)=>x.lineTo(left+i/(raw.length-1)*pw,y0-v/vmax*(ph/2)));x.lineTo(left+pw,y0);x.closePath();x.fillStyle=key==='V'?'rgba(11,126,145,.13)':'rgba(209,78,87,.13)';x.fill();
+ x.beginPath();raw.forEach((v,i)=>{let xx=left+i/(raw.length-1)*pw,yy=y0-v/vmax*(ph/2);if(i===0)x.moveTo(xx,yy);else x.lineTo(xx,yy)});x.strokeStyle=key==='V'?'#0b7e91':'#d14e57';x.lineWidth=2.5;x.stroke();
+ // axis titles and extrema
+ x.fillStyle='#172f40';x.textAlign='left';x.fillText(unit,8,14);x.textAlign='center';x.fillText('x (m)',left+pw/2,h-7);let maxp=Math.max(...raw),minp=Math.min(...raw);x.textAlign='right';x.fillText('بیشینه: '+fmt(maxp,3)+'   کمینه: '+fmt(minp,3),w-10,14);
+}
+function show3D(){if(!state.result)return;el.bs3DOverlay.hidden=false;requestAnimationFrame(draw3D);}
+const view3={yaw:-.62,pitch:.42,zoom:1,drag:false,lastX:0,lastY:0,phase:1,raf:0};
+function crossSectionPoly(){const t=el.bsSection.value;if(t==='circle'){let a=[];for(let i=0;i<32;i++){let z=Math.cos(i*2*Math.PI/32),y=Math.sin(i*2*Math.PI/32);a.push([.5*y,.5*z]);}return a;}if(t==='ibeam'){let b=num('bsBF')/num('bsHI'),tf=num('bsTF')/num('bsHI'),tw=num('bsTW')/num('bsBF'),h=1,w=b/2,web=tw*b/2;return [[-.5,-w],[ -.5+tf,-w],[ -.5+tf,-web],[.5-tf,-web],[.5-tf,-w],[.5,-w],[.5,w],[.5-tf,w],[.5-tf,web],[-.5+tf,web],[-.5+tf,w],[-.5,w]];}return [[-.5,-.5],[-.5,.5],[.5,.5],[.5,-.5]];}
+function draw3D(){const c=el.bs3DCanvas,ctx=c.getContext('2d'),r=state.result,rect=c.getBoundingClientRect(),dpr=devicePixelRatio||1;if(!r||!rect.width||!rect.height)return;c.width=Math.round(rect.width*dpr);c.height=Math.round(rect.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);let w=rect.width,h=rect.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#f7fafb';ctx.fillRect(0,0,w,h);
+ const poly=crossSectionPoly(),maxDef=Math.max(...r.points.map(p=>Math.abs(p.v)),1e-12),amp=Math.min(.24/maxDef,2e5)*num('bsScale')/35,depth=.22,HS=.26,scale=Math.min(w*.37,h*.8),cx=w*.52,cy=h*.55;
+ const project=(X,Y,Z)=>{let a=view3.yaw,b=view3.pitch,xx=X*Math.cos(a)-Z*Math.sin(a),zz=X*Math.sin(a)+Z*Math.cos(a),yy=Y*Math.cos(b)-zz*Math.sin(b),z2=Y*Math.sin(b)+zz*Math.cos(b),pers=3.8/(3.8+z2);return [cx+xx*scale*view3.zoom*pers,cy-yy*scale*view3.zoom*pers,z2];};
+ const interpM=x=>{let arr=r.samples,i=clamp(Math.floor(x/r.L*(arr.length-1)),0,arr.length-2),t=x/r.L*(arr.length-1)-i;return arr[i].M*(1-t)+arr[i+1].M*t};
+ const sref=Math.max(1e-9,Math.abs(r.maxM.M)*1e3*r.sec.c/r.sec.I/1e6),NB=12,
+  STOPS=[[16,48,190],[0,150,240],[0,205,200],[60,190,75],[190,220,40],[255,165,0],[222,28,32]],
+  band=(k,sh)=>{const t=k/(NB-1)*(STOPS.length-1),a=Math.min(STOPS.length-2,Math.floor(t)),u=t-a;return`rgb(${STOPS[a].map((v,n)=>Math.round((v+(STOPS[a+1][n]-v)*u)*sh)).join(',')})`},
+  color=(sig,sh)=>band(clamp(Math.floor((sig/sref+1)/2*NB),0,NB-1),sh);
+  const bgr=ctx.createLinearGradient(0,0,0,h);bgr.addColorStop(0,'#33465c');bgr.addColorStop(1,'#121b27');ctx.fillStyle=bgr;ctx.fillRect(0,0,w,h);
+  const n=80,NS=14,ph=view3.phase,defAt=i=>{const t=i/n*(r.points.length-1),a=Math.min(r.points.length-2,Math.floor(t));return(r.points[a].v*(1-t+a)+r.points[a+1].v*(t-a))*amp*ph};
+  // تقسیم لبه‌های مقطع تا توزیع تنش در ارتفاع دیده شود
+  const fine=[];poly.forEach((a,j)=>{const b=poly[(j+1)%poly.length],m=Math.abs(b[0]-a[0])>.05?Math.ceil(Math.abs(b[0]-a[0])*NS):1;for(let k=0;k<m;k++)fine.push({p:[a[0]+(b[0]-a[0])*k/m,a[1]+(b[1]-a[1])*k/m],edge:k==0})});
+  const P3=(i,yy,zz)=>project((i/n-.5)*2,yy*HS+defAt(i),zz*depth),stressAt=(x,yy)=>-interpM(x)*1e3*(2*yy*r.sec.c)/(r.sec.I||1)/1e6*ph;
+  const verts=[];for(let i=0;i<=n;i++)verts.push(fine.map(q=>P3(i,q.p[0],q.p[1])));
+  const faces=[];for(let i=0;i<n;i++)for(let j=0;j<fine.length;j++){const j2=(j+1)%fine.length,pts=[verts[i][j],verts[i+1][j],verts[i+1][j2],verts[i][j2]],a=fine[j].p,b=fine[j2].p,yy=(a[0]+b[0])/2,
+   flat=Math.abs(a[0]-b[0])<1e-6,sh=flat?(yy>0?1:.62):((a[1]+b[1])>0?.88:.76);
+   faces.push({pts,z:pts.reduce((t,p)=>t+p[2],0)/4,fill:color(stressAt(r.L*(i+.5)/n,yy),sh),long:fine[j].edge?[pts[0],pts[1]]:null})}
+  // دو سر تیر
+  const half=yy=>{let m=0;poly.forEach((a,j)=>{const b=poly[(j+1)%poly.length];if(Math.abs(b[0]-a[0])<1e-9)return;const u=(yy-a[0])/(b[0]-a[0]);if(u>=0&&u<=1)m=Math.max(m,Math.abs(a[1]+(b[1]-a[1])*u))});return m};
+  const ys=[...new Set([...poly.map(p=>+p[0].toFixed(5)),...Array.from({length:NS+1},(_,k)=>+(-.5+k/NS).toFixed(5))])].sort((a,b)=>a-b);
+  for(const i of[0,n])for(let k=0;k<ys.length-1;k++){const a=ys[k],b=ys[k+1],wa=half(a+1e-5),wb=half(b-1e-5),pts=[P3(i,a,-wa),P3(i,a,wa),P3(i,b,wb),P3(i,b,-wb)];
+   faces.push({pts,z:pts.reduce((t,p)=>t+p[2],0)/4,fill:color(stressAt(i?r.L:0,(a+b)/2),.93)})}
+  faces.sort((a,b)=>b.z-a.z);
+  for(const f of faces){ctx.beginPath();f.pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=ctx.strokeStyle=f.fill;ctx.fill();ctx.lineWidth=.8;ctx.stroke();
+   if(f.long){ctx.beginPath();ctx.moveTo(f.long[0][0],f.long[0][1]);ctx.lineTo(f.long[1][0],f.long[1][1]);ctx.strokeStyle='rgba(8,16,26,.65)';ctx.lineWidth=1;ctx.stroke()}}
+  // خط دو سر و تار خنثی
+  for(const i of[Math.sin(view3.yaw)<0?n:0]){ctx.beginPath();poly.forEach((q,k)=>{const p=P3(i,q[0],q[1]);k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])});ctx.closePath();ctx.strokeStyle='rgba(8,16,26,.8)';ctx.lineWidth=1.2;ctx.stroke()}
+  const wn=half(0),zs=P3(n/2,0,wn)[2]<P3(n/2,0,-wn)[2]?wn:-wn;ctx.beginPath();for(let i=0;i<=n;i++){const p=P3(i,0,zs);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}ctx.setLineDash([8,6]);ctx.strokeStyle='#fff';ctx.lineWidth=1.8;ctx.stroke();ctx.setLineDash([]);
+  // نوار رنگ
+  const bh=Math.min(230,h-90),bx=16,by=52;ctx.font='11px sans-serif';ctx.textAlign='left';ctx.direction='ltr';ctx.fillStyle='#e8f0f6';ctx.fillText('σx (MPa)',bx,by-9);
+  for(let k=0;k<NB;k++){ctx.fillStyle=band(NB-1-k,1);ctx.fillRect(bx,by+k*bh/NB,16,bh/NB+.5)}
+  for(let k=0;k<=NB;k+=2){ctx.fillStyle='#e8f0f6';ctx.fillText(fmt(sref*(1-2*k/NB),1),bx+22,by+k*bh/NB+4)}
+  const sigTop=-r.maxM.M*1e3*r.sec.c/r.sec.I/1e6,sigBot=-sigTop;const topState=sigTop>0?'کشش':sigTop<0?'فشار':'تقریباً صفر';const botState=sigBot>0?'کشش':sigBot<0?'فشار':'تقریباً صفر';$('bs3DTopState').textContent='بالای مقطع: '+topState;$('bs3DBottomState').textContent='پایین مقطع: '+botState;$('bs3DStress').textContent=fmt(Math.abs(sigTop),2)+' MPa';$('bs3DDef').textContent=fmt(Math.abs(r.maxDef.v)*1000,3)+' mm';$('bs3DAmp').textContent='نمایش هندسی تغییرشکل با بزرگ‌نمایی '+fmt(amp*r.L/2,0)+'×؛ رنگ بر اساس σₓ = −My/I است.';
+ ctx.fillStyle='#e8f0f6';ctx.font='12px sans-serif';ctx.textAlign='right';ctx.direction='rtl';ctx.textAlign='start';ctx.fillText('مدل حجمی مقطع '+(el.bsSection.value==='rect'?'مستطیلی':el.bsSection.value==='circle'?'دایره‌ای توپر':'I شکل')+' · برای چرخش بکشید',w-12,20);
+}
+// Mouse/touch rotation and wheel zoom
+el.bs3DCanvas.addEventListener('pointerdown',e=>{view3.drag=true;view3.lastX=e.clientX;view3.lastY=e.clientY;el.bs3DCanvas.setPointerCapture(e.pointerId)});el.bs3DCanvas.addEventListener('pointermove',e=>{if(!view3.drag)return;view3.yaw+=(e.clientX-view3.lastX)*.009;view3.pitch=clamp(view3.pitch+(e.clientY-view3.lastY)*.009,-1.25,1.25);view3.lastX=e.clientX;view3.lastY=e.clientY;draw3D()});el.bs3DCanvas.addEventListener('pointerup',()=>view3.drag=false);el.bs3DCanvas.addEventListener('pointercancel',()=>view3.drag=false);el.bs3DCanvas.addEventListener('wheel',e=>{e.preventDefault();view3.zoom=clamp(view3.zoom*(e.deltaY<0?1.08:.92),.55,2.4);draw3D()},{passive:false});
+function play3D(){if(view3.raf){cancelAnimationFrame(view3.raf);view3.raf=0;el.bs3DPlay.textContent='▶ نمایش تغییرشکل';return;}const t0=performance.now(),duration=1800;el.bs3DPlay.textContent='در حال نمایش…';const step=t=>{let u=clamp((t-t0)/duration,0,1);view3.phase=1-Math.pow(1-u,2);draw3D();if(u<1)view3.raf=requestAnimationFrame(step);else{view3.raf=0;view3.phase=1;el.bs3DPlay.textContent='▶ نمایش دوباره';draw3D();}};view3.phase=0;view3.raf=requestAnimationFrame(step);}
+function reset(){state.loads=[];state.next=1;el.bsLength.value=4;el.bsE.value=200;el.bsLength.value=4;el.bsSupport.value='cantilever';el.bsSection.value='rect';el.bsB.value=100;el.bsH.value=200;el.bsRectDims.hidden=false;el.bsCircleDims.hidden=el.bsIDims.hidden=true;el.bsScale.value=35;el.bsScaleLabel.textContent='35%';state.loads=[{id:1,type:'udl',q:6,a:0,b:4},{id:2,type:'point',P:8,a:2,b:4},{id:3,type:'moment',M:15,a:4,b:4}];state.next=4;renderLoads();solve();play2D(true,2000);}
+el.bsAddLoad.addEventListener('click',addLoad);['bsLength','bsE','bsSupport','bsSection','bsRectDims','bsCircleDims','bsIDims','bsB','bsH','bsD','bsBF','bsTF','bsTW','bsHI'].forEach(id=>$(id).addEventListener('change',()=>{el.bsRectDims.hidden=el.bsSection.value!=='rect';el.bsCircleDims.hidden=el.bsSection.value!=='circle';el.bsIDims.hidden=el.bsSection.value!=='ibeam';renderLoads();solve()}));el.bsScale.addEventListener('input',()=>{el.bsScaleLabel.textContent=el.bsScale.value+'%';draw();if(!el.bs3DOverlay.hidden)draw3D()});el.bsReset.addEventListener('click',reset);$('bsPlay2D').addEventListener('click',()=>play2D(true,2500));$('bsOpen').addEventListener('click',()=>setTimeout(()=>play2D(true,2000),60));el.bsAnimate.addEventListener('click',show3D);el.bs3DClose.addEventListener('click',()=>el.bs3DOverlay.hidden=true);el.bs3DPlay.addEventListener('click',play3D);el.bs3DResetView.addEventListener('click',()=>{view3.yaw=-.62;view3.pitch=.42;view3.zoom=1;draw3D()});
+// Add the requested diagram button beside the 3D and reset controls.
+const act=document.querySelector('#beamStudio .bs-actions');const diagramBtn=document.createElement('button');diagramBtn.type='button';diagramBtn.id='bsShowDiagrams';diagramBtn.className='bs-primary';diagramBtn.textContent='نمودار برش و لنگر';diagramBtn.addEventListener('click',chartPopup);act.appendChild(diagramBtn);
+// Reflow canvas when its panel becomes visible or viewport changes.
+new ResizeObserver(()=>{draw();if(!el.bs3DOverlay.hidden)draw3D()}).observe(el.bsCanvas);
+reset();
+})();
+</script>
+</body></html>
